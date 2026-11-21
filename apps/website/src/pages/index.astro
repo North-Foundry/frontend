@@ -1,13 +1,22 @@
 ---
+import treeAnimation from '../assets/christmas-tree/animated.webp';
+import treeStill from '../assets/christmas-tree/still.webp';
 import SiteHero from '../components/SiteHero.vue';
 import SitePrinciples from '../components/SitePrinciples.astro';
 import SiteProjects from '../components/SiteProjects.astro';
 import SiteSkyline from '../components/SiteSkyline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const christmasTree = {
+  animated: treeAnimation.src,
+  still: treeStill.src,
+  width: treeAnimation.width,
+  height: treeAnimation.height,
+};
 ---
 
 <BaseLayout title="Home">
-  <SiteHero client:load />
+  <SiteHero client:load christmasTree={christmasTree} />
 
   <!--
     Bands alternate night and paper; the change of ground replaces the rule between sections.

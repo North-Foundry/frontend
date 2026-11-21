@@ -2,8 +2,13 @@
 import { DitherUnderlay } from '@north-foundry/ui/dither-underlay';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
+import { isChristmasSeason } from '../lib/christmas-season';
 import { mountDitherShadow } from '../lib/dither-shadow';
 import { useTypewriter } from '../lib/typewriter';
+
+defineProps<{
+  christmasTree: { animated: string; still: string; width: number; height: number };
+}>();
 
 /**
  * The homepage hero, ported from the MagicPath design (Project 7, "North Foundry — Homepage") and
@@ -18,9 +23,19 @@ const TYPED_WORDS = ['tools', 'apps', 'services'] as const;
 
 /** `null` marks the slot where the typewriter cycles through `TYPED_WORDS`. */
 const lines = [
-  { words: ['Some', null], indent: '' },
-  { words: ['should', 'exist.'], indent: 'md:pl-[2.1em]' },
-  { words: ['So', 'we', 'build', 'them.'], indent: 'italic font-normal md:pl-[0.9em]' },
+  { words: ['Some', null], classes: '' },
+  { words: ['should', 'exist.'], classes: 'md:pl-[2.1em]' },
+  {
+    words: ['So', 'we', 'build', 'them.'],
+    classes: `
+      hero-closing-line
+
+      md:pl-[0.9em]
+
+      italic
+      font-normal
+    `,
+  },
 ] as const;
 
 /**
@@ -42,17 +57,36 @@ const section = ref<HTMLElement | null>(null);
 /** The canvases fade in once the display fonts are drawn, instead of popping in at hydration. */
 const revealed = ref(false);
 const canvas = ref<HTMLCanvasElement | null>(null);
+const showChristmasTree = ref(false);
+const HOUR_MS = 60 * 60 * 1000;
 
 let unmount: (() => void) | null = null;
+let seasonTimer: number | undefined;
+
+/**
+ * Rechecks at the next hour boundary, including Rome midnight in both standard and summer time.
+ */
+function syncChristmasSeason() {
+  const now = new Date();
+  showChristmasTree.value = isChristmasSeason(now);
+  window.clearTimeout(seasonTimer);
+  seasonTimer = window.setTimeout(syncChristmasSeason, HOUR_MS - now.getTime() % HOUR_MS);
+}
 
 onMounted(() => {
+  syncChristmasSeason();
+  document.addEventListener('visibilitychange', syncChristmasSeason);
   if (section.value && canvas.value) {
     document.fonts.ready.then(() => requestAnimationFrame(() => (revealed.value = true)));
     unmount = mountDitherShadow(section.value, canvas.value, SHADOW_PALETTE, { black: 0.04, gamma: 1.15 }, KNOCKOUT);
   }
 });
 
-onBeforeUnmount(() => unmount?.());
+onBeforeUnmount(() => {
+  window.clearTimeout(seasonTimer);
+  document.removeEventListener('visibilitychange', syncChristmasSeason);
+  unmount?.();
+});
 </script>
 
 <template>
@@ -83,12 +117,16 @@ onBeforeUnmount(() => unmount?.());
       <canvas ref="canvas" class="absolute inset-0 h-full w-full [image-rendering:pixelated]"></canvas>
     </div>
 
-    <div class="relative mx-auto w-full max-w-360 px-5 pt-32 pb-24 md:px-10 md:pt-46 md:pb-32 xl:px-16 xl:pt-50">
+    <div
+      class="relative mx-auto w-full max-w-360 px-5 pt-32 pb-24 md:px-10 md:pt-46 md:pb-32 xl:px-16 xl:pt-50"
+      :class="{ 'hero-seasonal': showChristmasTree }"
+    >
       <h1
         id="nf-hero"
-        class="serif text-[clamp(36px,calc(15vw-6px),78px)] leading-[0.94] md:text-[clamp(52px,10.2vw,150px)] font-[480] tracking-[-0.035em] text-foreground"
+        class="hero-heading serif text-[clamp(36px,calc(15vw-6px),78px)] leading-[0.94] md:text-[clamp(52px,10.2vw,150px)] font-[480] tracking-[-0.035em] text-foreground"
+        :class="{ 'lg:text-[clamp(52px,8.35vw,130px)]': showChristmasTree }"
       >
-        <span v-for="(line, index) in lines" :key="index" class="block" :class="line.indent">
+        <span v-for="(line, index) in lines" :key="index" class="block" :class="line.classes">
           <!-- One line, so the only space between words is the one rendered here. -->
           <template v-for="(word, position) in line.words" :key="position"
             ><span v-if="word !== null" data-shadow-word class="inline-block">{{ word }}</span
@@ -105,11 +143,29 @@ onBeforeUnmount(() => unmount?.());
         </span>
       </h1>
 
-      <div class="mt-20 grid grid-cols-1 gap-10 md:mt-28 md:grid-cols-12">
-        <a href="/#projects" class="group self-end md:col-span-4 md:col-start-1">
+      <!-- Render in the browser so the seasonal artwork is requested only during the holiday. -->
+      <picture v-if="showChristmasTree" class="hero-artwork pointer-events-none" aria-hidden="true">
+        <source media="(prefers-reduced-motion: reduce)" :srcset="christmasTree.still" />
+        <img
+          :src="christmasTree.animated"
+          :width="christmasTree.width"
+          :height="christmasTree.height"
+          alt=""
+          draggable="false"
+          decoding="async"
+          class="w-full [image-rendering:pixelated]"
+        />
+      </picture>
+
+      <div :class="showChristmasTree ? 'contents' : 'mt-20 grid grid-cols-1 gap-10 md:mt-28 md:grid-cols-12'">
+        <a
+          href="/#projects"
+          class="hero-project group"
+          :class="showChristmasTree ? 'justify-self-start lg:self-end' : 'self-end md:col-span-4 md:col-start-1'"
+        >
           <span class="block text-[13px] tracking-[0.08em] text-faint-foreground uppercase">On the bench</span>
           <span class="mt-2 block text-[17px] leading-snug text-foreground">
-            <span class="serif text-[22px] italic">Sandpost</span>{{ ' ' }}<span class="mono text-[14px]">0.2.0-alpha.1</span>
+            <span class="serif text-[22px] italic">Sandpost</span>{{ ' ' }}<span class="mono inline-block text-xs sm:text-sm">0.2.0-alpha.1</span>
             <span class="block text-muted-foreground">
               The first public alphas are out.
               <span class="inline-block text-signal transition-transform group-hover:translate-x-1">
@@ -128,14 +184,69 @@ onBeforeUnmount(() => unmount?.());
           </span>
         </a>
 
-        <div class="md:col-span-5 md:col-start-8">
-          <p class="text-[clamp(18px,1.45vw,21px)] leading-normal text-foreground">
-            North Foundry is an independent software laboratory in Europe. We design, build and share
-            software shaped by curiosity, engineering and real problems, and we keep looking after what
-            we release.
-          </p>
-        </div>
+        <p
+          class="hero-about text-[clamp(18px,1.45vw,21px)] leading-normal text-foreground"
+          :class="{ 'md:col-span-5 md:col-start-8': !showChristmasTree }"
+        >
+          North Foundry is an independent software laboratory in Europe. We design, build and share
+          software shaped by curiosity, engineering and real problems, and we keep looking after what
+          we release.
+        </p>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.hero-seasonal {
+  display: grid;
+  grid-template-areas:
+    "heading heading"
+    "project artwork"
+    "about about";
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: clamp(1.5rem, 5vw, 3rem);
+}
+
+.hero-heading {
+  grid-area: heading;
+  container-type: inline-size;
+}
+
+.hero-closing-line {
+  /* Fit the complete phrase, including the desktop indent, within the headline column. */
+  font-size: min(1em, 12.8cqi);
+  white-space: nowrap;
+}
+
+.hero-artwork {
+  grid-area: artwork;
+  width: min(100%, 15rem);
+  justify-self: end;
+}
+
+.hero-seasonal .hero-project {
+  grid-area: project;
+}
+
+.hero-seasonal .hero-about {
+  grid-area: about;
+}
+
+@media (width >= 64rem) {
+  .hero-seasonal {
+    grid-template-areas:
+      "heading heading heading heading heading heading heading heading heading artwork artwork artwork"
+      "project project project project . . . about about about about about";
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2.5rem;
+    row-gap: 7rem;
+  }
+
+  .hero-artwork {
+    width: 100%;
+  }
+}
+</style>
