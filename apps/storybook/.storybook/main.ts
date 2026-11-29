@@ -10,7 +10,11 @@ import vue from '@vitejs/plugin-vue';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
-  stories: ['../stories/**/*.stories.ts'],
+  stories: [
+    '../stories/**/*.stories.ts',
+    '../stories/**/*.mdx',
+  ],
+  addons: ['@storybook/addon-docs'],
   framework: {
     name: '@storybook/vue3-vite',
     options: {},
