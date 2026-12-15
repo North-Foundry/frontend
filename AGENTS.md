@@ -12,7 +12,7 @@ source of conventions; read applicable documents before editing:
   lists, canonical Tailwind classes over arbitrary values, and a brief comment
   on every function and method.
 - `.agents/docs/design-tokens.md` — the three tiers of CSS tokens, palette
-  naming and colour-scheme rules.
+  naming, colour-scheme rules, themes and the control scale.
 - `.agents/docs/ui.md` — the UI package README as a linked component catalog,
   with brief purpose descriptions and no usage or implementation details.
 

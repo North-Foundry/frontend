@@ -9,7 +9,7 @@ below it.
 | Tier | File | Name | Holds |
 | --- | --- | --- | --- |
 | Primitives | `primitives.css` | `--nf-<family>-<step>`, `--nf-<name>` | Raw values only |
-| Semantic | `themes/north-foundry.css` | shadcn-vue contract + editorial extension, no prefix | `var(--nf-*)` only |
+| Semantic | `themes/<theme>.css` | shadcn-vue contract + editorial extension, no prefix | `var(--nf-*)` only |
 | Component | the component's own styles | `--<component>-<role>` | `var()` of a semantic token |
 
 `tailwind.css` bridges semantic tokens to utilities as `--color-<token>`, `--text-*` and so on.
@@ -23,7 +23,9 @@ application stylesheet.
 ## Primitives
 
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
-  `cyan` (syntax strings only), `red` (errors only) and the single `pencil`.
+  `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The XP theme adds
+  `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
+  (hover glow) and `green` (check marks). Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -44,6 +46,34 @@ application stylesheet.
   theme uses `--font-family-sans` and `--float-shadow`.
 - `--tone-ink-1…5` and `--tone-signal-1…5` are ordered ramps for generative artwork, running from
   the step nearest the ground to the one in strongest contrast with it on either scheme.
+
+## Themes
+
+- `themes/north-foundry.css` is the default theme, on `:root`. Every other theme is active under
+  `[data-theme='<name>']`, usually set on `<html>`, and defines the same token set in the same two
+  schemes; each of its selectors carries the attribute so it outranks the default.
+- `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
+  `--control-foreground`, `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`,
+  `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`) exist only in that theme and
+  are read only by `themes/xp-chrome.css`, which reshapes components by `data-slot`,
+  `data-variant` and `data-size`. The chrome is unlayered so it wins over the components'
+  Tailwind utilities; it changes shapes and colours, never the control scale.
+- A theme's own font files live in `styles/fonts/<theme>/` with their licence and are declared in
+  `styles/fonts.css`, which `tokens.css` imports first. Families any app can load from a font
+  service, like North Foundry's, are loaded by the app instead.
+- Storybook switches theme from the toolbar's Theme menu.
+
+## Control scale
+
+- Buttons, fields, drop-down triggers, labels and list rows take their height and text from the
+  control scale, never from fixed utilities such as `h-9` or `text-sm`: `h-control-xs`,
+  `h-control-sm`, `h-control`, `h-control-lg` (also as `size-*`), `text-control`, and
+  `text-control-touch` for text fields below `md`.
+- Each theme sets the scale once in its shared block (`--control-size-*`, `--control-text`,
+  `--control-leading`, `--control-*-touch`), so a theme resizes every control while components keep
+  their size names: `sm` is the theme's compact step, whatever its pixels.
+- A new step of a theme text or spacing scale is also registered with tailwind-merge in
+  `src/lib/utils.ts`; otherwise `cn` takes `text-control` for a colour and drops it.
 
 ## Components
 
