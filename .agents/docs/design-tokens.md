@@ -27,8 +27,9 @@ application stylesheet.
   `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
   (hover glow and a tab's hot edge) and `green` (check marks and the progress bar's fill). The
   Vista theme adds `aero` (the pressed button's blue, the default button's glow, the signal and
-  link blues), `steel` (push-button, check-box and field edges) and `indigo` (the check mark), all
-  taken from 7.css, and reuses
+  link blues), `steel` (push-button, check-box and field edges), `indigo` (the check mark) and
+  `citron` (a paused progress bar), all taken from 7.css, plus `red-500` for a failed progress
+  bar, and reuses
   graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them.
   Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -66,11 +67,11 @@ application stylesheet.
   changes shapes and colours, never the control scale.
 - `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
   copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
-  (`--control-*` faces, edges and rims, `--menu-highlight-edge`, `--check-*` and `--field-*`,
-  whose `--field-edges` holds four edge colours) exist only in that theme and are read only by
-  `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes buttons, check
-  boxes and text fields. Its menu shadow is a primitive (`--nf-shadow-float-vista`).
-  It shares the XP control scale and uses system faces only.
+  (`--control-*` faces, edges and rims, `--menu-highlight-edge`, `--check-*`, `--field-*`, whose
+  `--field-edges` holds four edge colours, and `--progress-*`) exist only in that theme and are
+  read only by `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes
+  buttons, check boxes, text fields and progress bars. Its menu shadow is a primitive
+  (`--nf-shadow-float-vista`). It shares the XP control scale and uses system faces only.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
