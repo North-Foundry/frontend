@@ -25,7 +25,7 @@ application stylesheet.
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
   `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The XP theme adds
   `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
-  (hover glow) and `green` (check marks). Other themes read none of these families.
+  (hover glow) and `green` (check marks and the progress bar's fill). Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
