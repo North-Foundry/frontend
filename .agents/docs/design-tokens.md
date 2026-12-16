@@ -71,9 +71,9 @@ application stylesheet.
   share with menus, `--check-*`, `--radio-*`, `--field-*`, whose `--field-edges` holds four edge
   colours, `--dropdown-*`, `--progress-*`, `--tab-*` and `--tree-*`) exist only in that theme and
   are read only by `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes
-  buttons, check boxes, radio buttons, text fields, selects, progress bars, tabs and tree views.
-  Its menu shadow is a primitive (`--nf-shadow-float-vista`). It shares the XP control scale and
-  uses system faces only.
+  buttons, check boxes, radio buttons, text fields, selects, combo boxes, progress bars, tabs and
+  tree views. Its menu shadow is a primitive (`--nf-shadow-float-vista`). It shares the XP control
+  scale and uses system faces only.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
