@@ -39,6 +39,13 @@ Root commands delegate to Turborepo, which runs the matching script only in work
 Create a folder in `apps/` or `packages/` with its own `package.json` and add the scripts it needs
 (`build`, `dev`, `lint`, `test`, `check-types`). Turborepo picks it up automatically.
 
+## Credits
+
+The XP theme of `packages/ui` is built on [XP.css](https://github.com/botoxparty/XP.css) by Adam
+Hammad, itself an extension of [98.css](https://github.com/jdan/98.css) by Jordan Scales, both MIT
+licensed. Their notice is in
+[`packages/ui/THIRD_PARTY_NOTICES.md`](packages/ui/THIRD_PARTY_NOTICES.md).
+
 ## Repository conventions
 
 `packages/ui` holds the shared UI (`@north-foundry/ui`) and `apps/storybook` is its workshop.

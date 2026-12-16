@@ -25,7 +25,8 @@ application stylesheet.
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
   `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The XP theme adds
   `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
-  (hover glow) and `green` (check marks and the progress bar's fill). Other themes read none of these families.
+  (hover glow and a tab's hot edge) and `green` (check marks and the progress bar's fill). Other
+  themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -54,10 +55,14 @@ application stylesheet.
   schemes; each of its selectors carries the attribute so it outranks the default.
 - `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`,
-  `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`)
-  exist only in that theme and are read only by `themes/xp-chrome.css`, which reshapes components
-  by `data-slot`, `data-variant` and `data-size`. The chrome is unlayered so it wins over the
-  components' Tailwind utilities; it changes shapes and colours, never the control scale.
+  `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`,
+  `--tab-*`) exist only in that theme and are read only by `themes/xp-chrome.css`, which reshapes
+  components by `data-slot`, `data-variant` and `data-size`. The chrome is unlayered so it wins
+  over the components' Tailwind utilities; it changes shapes and colours, never the control scale.
+- A theme built on another project credits it: its authors, link and licence open the header of
+  the theme's token and chrome files, and the project, its use and its licence notice are listed
+  in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
+  in their folder.
 - A theme's own font files live in `styles/fonts/<theme>/` with their licence and are declared in
   `styles/fonts.css`, which `tokens.css` imports first. Families any app can load from a font
   service, like North Foundry's, are loaded by the app instead.
