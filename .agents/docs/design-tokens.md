@@ -25,8 +25,11 @@ application stylesheet.
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
   `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The XP theme adds
   `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
-  (hover glow and a tab's hot edge) and `green` (check marks and the progress bar's fill). Other
-  themes read none of these families.
+  (hover glow and a tab's hot edge) and `green` (check marks and the progress bar's fill). The
+  Vista theme adds `aero` (the pressed button's blue, the default button's glow, the signal and
+  link blues) and `steel` (push-button and field edges), both taken from 7.css, and reuses
+  graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them.
+  Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -60,6 +63,12 @@ application stylesheet.
   `themes/xp-chrome.css`, which reshapes components by `data-slot`, `data-variant` and
   `data-size`. The chrome is unlayered so it wins over the components' Tailwind utilities; it
   changes shapes and colours, never the control scale.
+- `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
+  copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
+  (`--control-*` faces, edges and rims, and `--menu-highlight-edge`) exist only in that theme and
+  are read only by `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes
+  buttons. Its menu shadow is a primitive (`--nf-shadow-float-vista`). It shares the XP control
+  scale and uses system faces only.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
