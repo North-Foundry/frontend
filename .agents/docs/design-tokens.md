@@ -54,8 +54,8 @@ application stylesheet.
   schemes; each of its selectors carries the attribute so it outranks the default.
 - `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`,
-  `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`) exist only in that theme and
-  are read only by `themes/xp-chrome.css`, which reshapes components by `data-slot`,
+  `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`) exist only in that
+  theme and are read only by `themes/xp-chrome.css`, which reshapes components by `data-slot`,
   `data-variant` and `data-size`. The chrome is unlayered so it wins over the components'
   Tailwind utilities; it changes shapes and colours, never the control scale.
 - A theme's own font files live in `styles/fonts/<theme>/` with their licence and are declared in
