@@ -67,10 +67,11 @@ application stylesheet.
   changes shapes and colours, never the control scale.
 - `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
   copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
-  (`--control-*` faces, edges and rims, `--menu-highlight-edge`, `--check-*`, `--field-*`, whose
-  `--field-edges` holds four edge colours, and `--progress-*`) exist only in that theme and are
-  read only by `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes
-  buttons, check boxes, text fields and progress bars. Its menu shadow is a primitive
+  (`--control-*` faces, edges and rims, the `--menu-*` edge, separator and heading that lists
+  share with menus, `--check-*`, `--field-*`, whose `--field-edges` holds four edge colours,
+  `--dropdown-*` and `--progress-*`) exist only in that theme and are read only by
+  `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes buttons, check
+  boxes, text fields, selects and progress bars. Its menu shadow is a primitive
   (`--nf-shadow-float-vista`). It shares the XP control scale and uses system faces only.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
