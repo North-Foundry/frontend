@@ -62,7 +62,7 @@ application stylesheet.
 - `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`,
   `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`,
-  `--tab-*`, `--switch-grip`) exist only in that theme and are read only by
+  `--spinner-*`, `--tab-*`, `--switch-grip`) exist only in that theme and are read only by
   `themes/xp-chrome.css`, which reshapes components by `data-slot`, `data-variant` and
   `data-size`. The chrome is unlayered so it wins over the components' Tailwind utilities; it
   changes shapes and colours, never the control scale.
