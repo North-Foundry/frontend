@@ -63,21 +63,20 @@ application stylesheet.
 - `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--badge-*`, `--check-*`, `--field-*`, `--window-*`,
   `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`,
-  `--progress-*`, `--spinner-*`, `--tab-*`, `--tooltip-*`, `--switch-grip`) exist only in that theme
-  and are read only by `themes/xp-chrome.css`, which reshapes components by `data-slot`,
-  `data-variant` and `data-size`. The chrome is unlayered so it wins over the components' Tailwind
-  utilities; it changes shapes and colours, never the control scale.
-- `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
-  copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
-  (`--control-*` faces, edges and rims, `--badge-*`, the `--menu-*` edge, separator and heading
-  that lists share with menus, `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, whose
-  `--field-edges` holds four edge colours, `--dropdown-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
-  `--tree-*`, `--trackbar-*`, `--scrollbar-*` and `--tooltip-*`) exist only in that theme and are
+  `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`, `--switch-grip`) exist only
+  in that theme and are read only by `themes/xp-chrome.css`, which reshapes components by
+  `data-slot`, `data-variant` and `data-size`. The chrome is unlayered so it wins over the
+  components' Tailwind utilities; it changes shapes and colours, never the control scale.
+- `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme copies:
+  black glass on the dark scheme, the daylight window on paper. Its chrome tokens (`--control-*`
+  faces, edges and rims, `--badge-*`, the `--menu-*` edge, separator and heading that lists share
+  with menus, `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, whose `--field-edges` holds four
+  edge colours, `--dropdown-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--tree-*`,
+  `--trackbar-*`, `--scrollbar-*`, `--tooltip-*` and `--toast-*`) exist only in that theme and are
   read only by `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes
-  buttons, badges, check boxes, radio buttons, switches, text fields, selects, combo boxes,
-  progress bars, spinners, tabs, tooltips, tree views, sliders and scroll bars. Its menu shadow
-  is a primitive (`--nf-shadow-float-vista`). It shares the XP control scale and uses system faces
-  only.
+  buttons, badges, check boxes, radio buttons, switches, text fields, selects, combo boxes, progress
+  bars, spinners, tabs, tooltips, toasts, tree views, sliders and scroll bars. Its menu shadow is a
+  primitive (`--nf-shadow-float-vista`). It shares the XP control scale and uses system faces only.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file

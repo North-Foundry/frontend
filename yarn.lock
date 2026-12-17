@@ -1503,6 +1503,7 @@ __metadata:
     tw-animate-css: "npm:^1.4.0"
     typescript: "npm:^6.0.3"
     vue: "npm:^3.5.44"
+    vue-sonner: "npm:^2.1.0"
     vue-tsc: "npm:^3.3.13"
   peerDependencies:
     tailwindcss: ^4.3.0
@@ -7354,6 +7355,24 @@ __metadata:
   peerDependencies:
     vue: ">=2"
   checksum: 10c0/ff2630639fb4e3a9974927845bb32a6c69a8be82fc224e2a623939a59af5537f1859c8eb13a1e3bfd0811c13409de5501deaf7c719a980f51d7f97bef140cdb5
+  languageName: node
+  linkType: hard
+
+"vue-sonner@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "vue-sonner@npm:2.1.0"
+  peerDependencies:
+    "@nuxt/kit": ^4.0.3 || ^5.0.0-0
+    "@nuxt/schema": ^4.0.3 || ^5.0.0-0
+    nuxt: ^4.0.3 || ^5.0.0-0
+  peerDependenciesMeta:
+    "@nuxt/kit":
+      optional: true
+    "@nuxt/schema":
+      optional: true
+    nuxt:
+      optional: true
+  checksum: 10c0/e811f64f101e5505b414a8418126eb7f37ddff787ced6c57fafb112c6686b9be76d8c88aba779af2ec2424b5d4c775b154f67007e2f2a4ec61a4a0e3ac7594bd
   languageName: node
   linkType: hard
 
