@@ -28,8 +28,9 @@ application stylesheet.
   (hover glow and a tab's hot edge) and `green` (check marks and the progress bar's fill). The
   Vista theme adds `aero` (the pressed button's blue, the default button's glow, the signal and
   link blues), `steel` (push-button, check-box and field edges), `indigo` (the check mark) and
-  `citron` (a paused progress bar), all taken from 7.css, plus `red-500` for a failed progress
-  bar, and reuses
+  `citron` (a paused progress bar), all taken from 7.css, `teal` (the spinner's glass ring and
+  glint, sampled from 7.css's copy of Windows 7's busy pointer), plus `red-500` for a failed
+  progress bar, and reuses
   graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them.
   Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -69,10 +70,11 @@ application stylesheet.
   copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
   (`--control-*` faces, edges and rims, the `--menu-*` edge, separator and heading that lists
   share with menus, `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, whose `--field-edges`
-  holds four edge colours, `--dropdown-*`, `--progress-*`, `--tab-*`, `--tree-*`, `--trackbar-*`
-  and `--scrollbar-*`) exist only in that theme and are read only by `themes/vista-chrome.css`,
-  which works like the XP chrome and so far reshapes buttons, check boxes, radio buttons,
-  switches, text fields, selects, combo boxes, progress bars, tabs, tree views, sliders and scroll
+  holds four edge colours, `--dropdown-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--tree-*`,
+  `--trackbar-*` and `--scrollbar-*`) exist only in that theme and are read only by
+  `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes buttons, check
+  boxes, radio buttons, switches, text fields, selects, combo boxes, progress bars, spinners, tabs,
+  tree views, sliders and scroll
   bars. Its menu shadow
   is a primitive (`--nf-shadow-float-vista`). It shares the XP control scale and uses system faces
   only.
