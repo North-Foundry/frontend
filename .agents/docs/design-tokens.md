@@ -61,10 +61,10 @@ application stylesheet.
   `[data-theme='<name>']`, usually set on `<html>`, and defines the same token set in the same two
   schemes; each of its selectors carries the attribute so it outranks the default.
 - `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
-  `--control-foreground`, `--control-*-glow`, `--badge-*`, `--check-*`, `--field-*`, `--window-*`,
-  `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`,
-  `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`, `--switch-grip`) exist only
-  in that theme and are read only by `themes/xp-chrome.css`, which reshapes components by
+  `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`,
+  `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`,
+  `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`, `--switch-grip`)
+  exist only in that theme and are read only by `themes/xp-chrome.css`, which reshapes components by
   `data-slot`, `data-variant` and `data-size`. The chrome is unlayered so it wins over the
   components' Tailwind utilities; it changes shapes and colours, never the control scale.
 - `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme copies:
