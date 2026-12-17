@@ -25,8 +25,8 @@ application stylesheet.
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
   `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The XP theme adds
   `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
-  (hover glow and a tab's hot edge), `ember` (the close button's red, on the destructive badge)
-  and `green` (check marks and the progress bar's fill). The
+  (hover glow, a tab's hot edge and the tooltip's yellow), `ember` (the close button's red, on the
+  destructive badge) and `green` (check marks and the progress bar's fill). The
   Vista theme adds `aero` (the pressed button's blue, the default button's glow, the signal and
   link blues), `steel` (push-button, check-box and field edges), `indigo` (the check mark) and
   `citron` (a paused progress bar), all taken from 7.css, `teal` (the spinner's glass ring and
@@ -63,19 +63,19 @@ application stylesheet.
 - `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--badge-*`, `--check-*`, `--field-*`, `--window-*`,
   `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`,
-  `--progress-*`, `--spinner-*`, `--tab-*`, `--switch-grip`) exist only in that theme and are read
-  only by `themes/xp-chrome.css`, which reshapes components by `data-slot`, `data-variant` and
-  `data-size`. The chrome is unlayered so it wins over the components' Tailwind utilities; it
-  changes shapes and colours, never the control scale.
+  `--progress-*`, `--spinner-*`, `--tab-*`, `--tooltip-*`, `--switch-grip`) exist only in that theme
+  and are read only by `themes/xp-chrome.css`, which reshapes components by `data-slot`,
+  `data-variant` and `data-size`. The chrome is unlayered so it wins over the components' Tailwind
+  utilities; it changes shapes and colours, never the control scale.
 - `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
   copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
   (`--control-*` faces, edges and rims, `--badge-*`, the `--menu-*` edge, separator and heading
   that lists share with menus, `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, whose
   `--field-edges` holds four edge colours, `--dropdown-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
-  `--tree-*`, `--trackbar-*` and `--scrollbar-*`) exist only in that theme and are read only by
-  `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes buttons, badges,
-  check boxes, radio buttons, switches, text fields, selects, combo boxes, progress bars, spinners,
-  tabs, tree views, sliders and scroll bars. Its menu shadow
+  `--tree-*`, `--trackbar-*`, `--scrollbar-*` and `--tooltip-*`) exist only in that theme and are
+  read only by `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes
+  buttons, badges, check boxes, radio buttons, switches, text fields, selects, combo boxes,
+  progress bars, spinners, tabs, tooltips, tree views, sliders and scroll bars. Its menu shadow
   is a primitive (`--nf-shadow-float-vista`). It shares the XP control scale and uses system faces
   only.
 - A theme built on another project credits it: its authors, link and licence open the header of
