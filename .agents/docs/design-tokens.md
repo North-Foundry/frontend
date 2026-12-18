@@ -26,13 +26,13 @@ application stylesheet.
   `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The XP theme adds
   `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
   (hover glow, a tab's hot edge and the tooltip's yellow), `ember` (the close button's red, on the
-  destructive badge) and `green` (check marks and the progress bar's fill). The
-  Vista theme adds `aero` (the glass tint, the pressed button's blue, the default button's glow,
-  the signal and link blues), `steel` (push-button, check-box and field edges), `indigo` (the
-  check mark) and `citron` (a paused progress bar), all taken from 7.css, `teal` (the spinner's
-  glass ring and glint, sampled from 7.css's copy of Windows 7's busy pointer), plus `red-500` for
-  a failed progress bar, and reuses graphite, blue, navy and some XP steps wherever Vista's colours
-  fall within 2.5 ΔE of them. Other themes read none of these families.
+  destructive badge) and `green` (check marks and the progress bar's fill). The Vista theme adds
+  `aero` (glass tint, hover and pressed blues, the default button's glow), `steel` (field and
+  push-button edges), `indigo` (the check mark and the menu's radio jewel) and `citron` (a paused
+  progress bar), all taken from 7.css, `teal` (the spinner's glass ring and glint, sampled from
+  7.css's copy of Windows 7's busy pointer), plus `red-500` for a failed progress bar, and reuses
+  graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them.
+  Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -66,17 +66,16 @@ application stylesheet.
   exist only in that theme and are read only by `themes/xp-chrome.css`, which reshapes components by
   `data-slot`, `data-variant` and `data-size`. The chrome is unlayered so it wins over the
   components' Tailwind utilities; it changes shapes and colours, never the control scale.
-- `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme copies:
-  black glass on the dark scheme, the daylight window on paper. Its chrome tokens (`--control-*`
-  faces, edges and rims, `--badge-*`, the `--menu-*` edge, separator and heading that lists share
-  with menus, `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, whose `--field-edges` holds four
-  edge colours, `--window-*`, `--dropdown-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--tree-*`,
-  `--trackbar-*`, `--scrollbar-*`, `--tooltip-*` and `--toast-*`) exist only in that theme and are
-  read only by `themes/vista-chrome.css`, which works like the XP chrome and so far reshapes
-  buttons, badges, check boxes, radio buttons, switches, text fields, selects, combo boxes, progress
-  bars, spinners, tabs, tooltips, toasts, tree views, sliders, scroll bars and dialogs. Its window
-  and menu shadows and glass blur are primitives (`--nf-shadow-*-vista` and
-  `--nf-backdrop-glass`). It shares the XP control scale and uses system faces only.
+- `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
+  copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
+  (`--control-*` faces, edges and rims, `--badge-*`, `--check-*`, `--radio-*`, `--switch-on`,
+  `--field-*` (`--field-edges` holds four edge colours), `--window-*`, `--menu-*`, `--dropdown-*`,
+  `--scrollbar-*`, `--trackbar-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
+  `--toast-*`, `--tooltip-*`) exist only in that theme and are read only by
+  `themes/vista-chrome.css`, which works like the XP chrome.
+  Glass, window and menu shadows and caption glows are primitives (`--nf-shadow-*-vista`,
+  `--nf-glow-*-vista`, `--nf-backdrop-glass`). It shares the XP control scale and uses system faces
+  only.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
