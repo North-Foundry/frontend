@@ -31,8 +31,10 @@ application stylesheet.
   push-button edges), `indigo` (the check mark and the menu's radio jewel) and `citron` (a paused
   progress bar), all taken from 7.css, `teal` (the spinner's glass ring and glint, sampled from
   7.css's copy of Windows 7's busy pointer), plus `red-500` for a failed progress bar, and reuses
-  graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them.
-  Other themes read none of these families.
+  graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them. The
+  98 theme adds `marine` (the title bar's navy and sky blue, which actions and the selection take)
+  and `silver` (the face of windows and push buttons), taken from 98.css, and reuses graphite,
+  sand and XP steps for its bevel greys and link blue. Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -76,6 +78,14 @@ application stylesheet.
   Glass, window and menu shadows and caption glows are primitives (`--nf-shadow-*-vista`,
   `--nf-glow-*-vista`, `--nf-backdrop-glass`). It shares the XP control scale and uses system faces
   only.
+- `themes/98.css` follows Windows 98 after 98.css, whose values the paper scheme copies: silver
+  faces and navy selections; the dark scheme casts the same bevels in graphite. Each scheme names
+  four bevel greys (`--bevel-highlight`, `-light`, `-shadow`, `-dark`) and builds the composite
+  bevels (`--bevel-raised`, `-pressed`, `-default`, `-default-pressed`) from them in the same
+  block, so a nested scheme rebuilds them. They and its other chrome tokens (`--control-face`,
+  `--control-foreground`) exist only in that theme and are read only by `themes/98-chrome.css`,
+  which works like the XP chrome and so far reshapes buttons. It shares the XP control scale and
+  the XP theme's bundled fonts.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
