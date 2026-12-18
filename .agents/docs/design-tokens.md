@@ -32,9 +32,10 @@ application stylesheet.
   progress bar), all taken from 7.css, `teal` (the spinner's glass ring and glint, sampled from
   7.css's copy of Windows 7's busy pointer), plus `red-500` for a failed progress bar, and reuses
   graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them. The
-  98 theme adds `marine` (the title bar's navy and sky blue, which actions and the selection take)
-  and `silver` (the face of windows and push buttons), taken from 98.css, and reuses graphite,
-  sand and XP steps for its bevel greys and link blue. The System 6 theme adds the single
+  Windows 7 theme adds the `ember` and `citron` steps and `red-750` of its close button, after
+  7.css. The 98 theme adds `marine` (the title bar's navy and sky blue, which actions and the
+  selection take) and `silver` (the face of windows and push buttons), taken from 98.css, and reuses
+  graphite, sand and XP steps for its bevel greys and link blue. The System 6 theme adds the single
   `black` (its ink), taken from system.css, and reuses `graphite-25`, `silver-300`, `sand-400` and
   `sand-550` for its white and greys. Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -80,6 +81,11 @@ application stylesheet.
   Glass, window and menu shadows and caption glows are primitives (`--nf-shadow-*-vista`,
   `--nf-glow-*-vista`, `--nf-backdrop-glass`). It shares the XP control scale and uses system faces
   only.
+- `themes/7.css` is Windows 7's Aero: every Vista selector also matches `[data-theme='7']`, so it
+  shares the Vista tokens and chrome, and this file, loaded after `vista.css`, overrides only the
+  tokens in which Windows 7 differs (the dark scheme's Sky-blue window and menu glass, the caption
+  close button).
+  `themes/7-chrome.css`, loaded after the Vista chrome, holds its few shape differences.
 - `themes/98.css` follows Windows 98 after 98.css, whose values the paper scheme copies: silver
   faces and navy selections; the dark scheme casts the same bevels in graphite. Each scheme names
   four bevel greys (`--bevel-highlight`, `-light`, `-shadow`, `-dark`) and builds the composite
