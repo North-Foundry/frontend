@@ -111,9 +111,9 @@ application stylesheet.
   paper one, one cobalt accent, no radius, shadow or gradient. Its greys are the phone's white and
   black opacities mixed on the page. Its chrome tokens (`--control-edge`, `--control-foreground`,
   `--control-hover`, `--control-pressed`, `--control-disabled`, `--field`, `--field-focus`,
-  `--field-foreground`, `--field-placeholder`, `--menu-*`, `--track`, `--scrollbar-thumb*`,
-  `--toast-*`, `--window-body`) exist only in that theme and are read only by
-  `themes/windows-phone-chrome.css`, which so far reshapes buttons.
+  `--field-focus-edge`, `--field-foreground`, `--field-placeholder`, `--menu-*`, `--track`,
+  `--scrollbar-thumb*`, `--toast-*`, `--window-body`) exist only in that theme and are read only by
+  `themes/windows-phone-chrome.css`, which so far reshapes buttons and text boxes.
   It keeps North Foundry's control scale and sets text in Segoe WP, falling back to Segoe UI and
   Selawik; no font is bundled.
 - A theme built on another project credits it: its authors, link and licence open the header of
