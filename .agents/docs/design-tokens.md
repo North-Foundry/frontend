@@ -37,7 +37,9 @@ application stylesheet.
   selection take) and `silver` (the face of windows and push buttons), taken from 98.css, and reuses
   graphite, sand and XP steps for its bevel greys and link blue. The System 6 theme adds the single
   `black` (its ink), taken from system.css, and reuses `graphite-25`, `silver-300`, `sand-400` and
-  `sand-550` for its white and greys. Other themes read none of these families.
+  `sand-550` for its white and greys. The Windows Phone theme adds `silver-900`, the phone's
+  chrome grey, and reuses graphite, sand, silver, luna and red steps for its other greys, its cobalt
+  accent and its red. Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -104,6 +106,16 @@ application stylesheet.
   like the XP chrome; its pixel glyphs and stepped corners are masks in the text colour. Its menu
   and window shadows are primitives (`--nf-shadow-float-system-6`, `-dark`). It shares the XP
   control heights with 16-pixel text, set in the bundled Chicago and Geneva recreations.
+- `themes/windows-phone.css` follows Windows Phone 8's Metro, after the phone's own theme
+  resources rather than a CSS project: white on black in the dark scheme, the light theme in the
+  paper one, one cobalt accent, no radius, shadow or gradient. Its greys are the phone's white and
+  black opacities mixed on the page. Its chrome tokens (`--control-edge`, `--control-foreground`,
+  `--control-hover`, `--control-pressed`, `--control-disabled`, `--field`, `--field-focus`,
+  `--field-foreground`, `--field-placeholder`, `--menu-*`, `--track`, `--scrollbar-thumb*`,
+  `--toast-*`, `--window-body`) exist only in that theme and are read only by
+  `themes/windows-phone-chrome.css`, which so far reshapes buttons.
+  It keeps North Foundry's control scale and sets text in Segoe WP, falling back to Segoe UI and
+  Selawik; no font is bundled.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
