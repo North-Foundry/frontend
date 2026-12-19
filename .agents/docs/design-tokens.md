@@ -114,7 +114,7 @@ application stylesheet.
   `--field-focus-edge`, `--field-foreground`, `--field-placeholder`, `--menu-*`, `--track`,
   `--scrollbar-thumb*`, `--toast-*`, `--window-body`) exist only in that theme and are read only by
   `themes/windows-phone-chrome.css`, which so far reshapes buttons, text boxes, number fields,
-  check boxes, radio buttons, progress bars and sliders.
+  check boxes, radio buttons, switches, progress bars and sliders.
   It keeps North Foundry's control scale and sets text in Segoe WP, falling back to Segoe UI and
   Selawik; no font is bundled.
 - A theme built on another project credits it: its authors, link and licence open the header of
