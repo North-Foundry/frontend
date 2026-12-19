@@ -35,7 +35,7 @@ application stylesheet.
   Windows 7 theme adds the `ember` and `citron` steps and `red-750` of its close button, after
   7.css. The 98 theme adds `marine` (the title bar's navy and sky blue, which actions and the
   selection take) and `silver` (the face of windows and push buttons), taken from 98.css, and reuses
-  graphite, sand and XP steps for its bevel greys and link blue. The System 6 theme adds the single
+  graphite, sand and XP steps for its bevel greys and link blue. The System theme adds the single
   `black` (its ink), taken from system.css, and reuses `graphite-25`, `silver-300`, `sand-400` and
   `sand-550` for its white and greys. The Windows Phone theme adds `silver-900`, the phone's
   chrome grey, and reuses graphite, sand, silver, luna and red steps for its other greys, its cobalt
@@ -96,15 +96,15 @@ application stylesheet.
   `--control-foreground`) exist only in that theme and are read only by `themes/98-chrome.css`,
   which works like the XP chrome and so far reshapes buttons. It shares the XP control scale and
   the XP theme's bundled fonts.
-- `themes/system-6.css` follows the classic Mac's System 6 after system.css, whose values the
+- `themes/system.css` follows the classic Mac's System 6 after system.css, whose values the
   paper scheme copies: black ink on white; the dark scheme is the same screen inverted. Every
   colour is the ink, the paper or one of system.css's greys, and `--dither` lays the Mac's
   checkerboard grey. Its chrome tokens (`--control-face`, `--control-foreground`, `--control-edge`,
   `--control-edge-disabled`, `--field`, `--field-disabled`, `--dither`, `--window-body`,
   `--window-title-font`, `--caption-font`, and `--scroll-arrow-*`, pixel drawings as `url()`
-  values) exist only in that theme and are read only by `themes/system-6-chrome.css`, which works
+  values) exist only in that theme and are read only by `themes/system-chrome.css`, which works
   like the XP chrome; its pixel glyphs and stepped corners are masks in the text colour. Its menu
-  and window shadows are primitives (`--nf-shadow-float-system-6`, `-dark`). It shares the XP
+  and window shadows are primitives (`--nf-shadow-float-system`, `-dark`). It shares the XP
   control heights with 16-pixel text, set in the bundled Chicago and Geneva recreations.
 - `themes/windows-phone.css` follows Windows Phone 8's Metro, after the phone's own theme
   resources rather than a CSS project: white on black in the dark scheme, the light theme in the
