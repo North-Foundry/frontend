@@ -45,28 +45,28 @@ application stylesheet.
   adds `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar),
   `amber` (hover glow, a tab's hot edge and the tooltip's yellow), `ember` (the close button's red,
   on the destructive badge and a failed progress bar) and `green` (check marks, the progress bar's
-  fill and the chat input's Go button). The Vista theme adds `aero` (glass tint, hover and pressed
-  blues, the default button's glow), `steel` (field and push-button edges), `indigo` (the check mark
-  and the menu's radio jewel) and `citron` (a paused progress bar), all taken from 7.css, `teal`
-  (the spinner's glass ring and glint, sampled from 7.css's copy of Windows 7's busy pointer), plus
-  `red-500` for a failed progress bar, and reuses graphite, blue, navy and some XP steps wherever
-  Vista's colours fall within 2.5 ΔE of them. The Windows 7 theme adds the `ember` and `citron`
-  steps and `red-750` of its close button, after 7.css. The Windows 98 theme adds `marine` (the
-  title bar's navy and sky blue, the selection navy) and `silver` (the window face and an inactive
-  title bar), taken from 98.css, and reuses graphite, sand and XP steps for its bevel greys, link
-  blue and tooltip yellow. The System theme adds the single `black` (its ink), taken from
-  system.css, and reuses `graphite-25`, `silver-300`, `sand-400` and `sand-550` for its white and
-  greys. The Windows Phone theme adds `silver-900`, the phone's chrome grey, and reuses graphite,
-  sand, silver, luna and red steps for its other greys, its cobalt accent and its red. The MiniDisc
-  theme adds `alloy` (the aluminium's shadow, edge and print, the Titanium metal), `olive` (the
-  green LCD), `cobalt` (the indicator blue and Ice Blue's deep blue), `ochre` (Titanium's amber
+  fill and the chat input's Go button). The Windows Vista theme adds `aero` (glass tint, hover and
+  pressed blues, the default button's glow), `steel` (field and push-button edges), `indigo` (the
+  check mark and the menu's radio jewel) and `citron` (a paused progress bar), all taken from 7.css,
+  `teal` (the spinner's glass ring and glint, sampled from 7.css's copy of Windows 7's busy
+  pointer), plus `red-500` for a failed progress bar, and reuses graphite, blue, navy and some XP
+  steps wherever Vista's colours fall within 2.5 ΔE of them. The Windows 7 theme adds the `ember`
+  and `citron` steps and `red-750` of its close button, after 7.css. The Windows 98 theme adds
+  `marine` (the title bar's navy and sky blue, the selection navy) and `silver` (the window face and
+  an inactive title bar), taken from 98.css, and reuses graphite, sand and XP steps for its bevel
+  greys, link blue and tooltip yellow. The System theme adds the single `black` (its ink), taken
+  from system.css, and reuses `graphite-25`, `silver-300`, `sand-400` and `sand-550` for its white
+  and greys. The Windows Phone theme adds `silver-900`, the phone's chrome grey, and reuses
+  graphite, sand, silver, luna and red steps for its other greys, its cobalt accent and its red. The
+  MiniDisc theme adds `alloy` (the aluminium's shadow, edge and print, the Titanium metal), `olive`
+  (the green LCD), `cobalt` (the indicator blue and Ice Blue's deep blue), `ochre` (Titanium's amber
   LCD), `orange` (Titanium's indicators), `glacier` (Ice Blue's LCD), `red-200`, `red-525`,
   `red-700`, `amber-450` and `steel-575`, and reuses graphite, steel, sand, silver, amber, aero and
   blue steps elsewhere. The Windows XP theme also reads `red-525`, `red-700`, `red-750` and
-  `ochre-700`. The KITT theme adds `scarlet` (its red lamps, lit and off), `lime` (the green
-  ones), `amber-150` and `ochre-850` (the amber lamps' glare and unlit cap), and reuses black,
-  graphite, silver, alloy, steel, sand, amber, ochre, olive and red steps for its plastic, glass
-  and print. Other themes read none of the MiniDisc and KITT families.
+  `ochre-700`. The KITT theme adds `scarlet` (its red lamps, lit and off), `lime` (the green ones),
+  `amber-150` and `ochre-850` (the amber lamps' glare and unlit cap), and reuses black, graphite,
+  silver, alloy, steel, sand, amber, ochre, olive and red steps for its plastic, glass and print.
+  Other themes read none of the MiniDisc and KITT families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -101,21 +101,21 @@ application stylesheet.
   which reshapes components by `data-slot`, `data-variant` and `data-size`. The chrome is unlayered
   so it wins over the components' Tailwind utilities; it changes shapes and colours, never the
   control scale.
-- `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
+- `themes/windows-vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
   copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
   (`--control-*` faces, edges and rims, `--badge-*`, `--check-*`, `--radio-*`, `--switch-on`,
   `--field-*` (`--field-edges` holds four edge colours), `--window-*`, `--menu-*`, `--dropdown-*`,
   `--scrollbar-*`, `--trackbar-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
   `--toast-*`, `--tooltip-*`) exist only in that theme and are read only by
-  `themes/vista-chrome.css`, which works like the Windows XP chrome.
+  `themes/windows-vista-chrome.css`, which works like the Windows XP chrome.
   Glass, window and menu shadows and caption glows are primitives (`--nf-shadow-*-vista`,
   `--nf-glow-*-vista`, `--nf-backdrop-glass`). It shares the XP control scale and uses system faces
   only.
-- `themes/7.css` is Windows 7's Aero: every Vista selector also matches `[data-theme='7']`, so it
-  shares the Vista tokens and chrome, and this file, loaded after `vista.css`, overrides only the
-  tokens in which Windows 7 differs (the dark scheme's Sky-blue window and menu glass, the caption
-  close button).
-  `themes/7-chrome.css`, loaded after the Vista chrome, holds its few shape differences.
+- `themes/windows-7.css` is Windows 7's Aero: every Vista selector also matches
+  `[data-theme='windows-7']`, so it shares the Vista tokens and chrome, and this file, loaded after
+  `windows-vista.css`, overrides only the tokens in which Windows 7 differs (the dark scheme's
+  Sky-blue window and menu glass, the caption close button). `themes/windows-7-chrome.css`, loaded
+  after the Vista chrome, holds its few shape differences.
 - `themes/windows-98.css` follows Windows 98 after 98.css, whose values the paper scheme copies:
   silver faces, white sunken fields and a navy title bar; the dark scheme casts the same bevels in
   graphite. Each scheme names four bevel greys (`--bevel-highlight`, `-light`, `-shadow`, `-dark`)
