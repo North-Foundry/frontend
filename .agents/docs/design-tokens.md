@@ -20,6 +20,21 @@ Font families are the exception: `utilities.css` declares them as the `sans`, `m
 to set a family. Utilities shared by applications are declared in `packages/ui`, never in an
 application stylesheet.
 
+## Stylesheets
+
+- `base.css` is what every application needs: primitives, the default theme, the Tailwind bridge,
+  `elements.css` (element defaults) and utilities. It carries no other theme.
+- `bundles/<theme>.css`, published as `@north-foundry/ui/themes/<theme>.css`, is one theme ready to
+  import after `base.css`: its font faces, tokens and chrome. Windows 7's also carries Vista, which
+  it is built on, so an application offering both imports only that one.
+- `index.css`, published as `styles.css`, is the base and every theme; `tokens.css` is every theme's
+  tokens and fonts without Tailwind.
+- A theme reads nothing from another theme's files. What two themes share, such as the keyframes in
+  `hourglass.css`, has a file of its own that both bundles import, and each font family has a
+  stylesheet beside its files in `fonts/`.
+- A new theme adds its bundle and its imports in `tokens.css` and `index.css`. The
+  `theme-bundles` test in `apps/storybook` checks that every bundle stands on its own.
+
 ## Primitives
 
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
