@@ -23,7 +23,10 @@ application stylesheet.
 ## Stylesheets
 
 - `base.css` is what every application needs: primitives, the default theme, the Tailwind bridge,
-  `elements.css` (element defaults) and utilities. It carries no other theme.
+  `elements.css` (element defaults), utilities and `button-group.css`. It carries no other theme.
+- `button-group.css` joins the controls of a button group in every theme but the default one. A
+  theme that frames its buttons sets `--button-group-overlap` to its frame's width in its chrome,
+  so neighbours share an edge, and `--button-group-separator: block` if filled buttons need a line.
 - `bundles/<theme>.css`, published as `@north-foundry/ui/themes/<theme>.css`, is one theme ready to
   import after `base.css`: its font faces, tokens and chrome. Windows 7's also carries Vista, which
   it is built on, so an application offering both imports only that one.
