@@ -39,7 +39,11 @@ application stylesheet.
   `black` (its ink), taken from system.css, and reuses `graphite-25`, `silver-300`, `sand-400` and
   `sand-550` for its white and greys. The Windows Phone theme adds `silver-900`, the phone's
   chrome grey, and reuses graphite, sand, silver, luna and red steps for its other greys, its cobalt
-  accent and its red. Other themes read none of these families.
+  accent and its red. The MiniDisc theme adds `alloy` (the aluminium's shadow, edge and print, the
+  Titanium metal), `olive` (the green LCD), `cobalt` (the indicator blue and Ice Blue's deep blue),
+  `ochre` (Titanium's amber LCD), `orange` (Titanium's indicators), `glacier` (Ice Blue's LCD),
+  `red-525`, `amber-450` and `steel-575`, and reuses graphite, steel, sand, silver, amber, aero and
+  blue steps elsewhere. Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -119,6 +123,23 @@ application stylesheet.
   bars, spinners, sliders and scroll bars.
   It keeps North Foundry's control scale and sets text in Segoe WP, falling back to Segoe UI and
   Selawik; no font is bundled.
+- `themes/minidisc.css` follows Japanese portable MiniDisc recorders of 1997 to 2003, in three
+  accents: `silver` (the default), `titanium` and `ice-blue`. Each maps every colour token to
+  primitives once for both schemes, which differ only in the display's light: the dark scheme
+  turns the LCD's backlight on (`--lcd-lit`, `--lcd-backlight`). Its chrome tokens (`--metal-*`,
+  `--lcd-*`, `--led-*`, `--progress-*`) exist only in that theme and are read only by
+  `themes/minidisc-chrome.css`, which builds its brushed metal, LCD matrix and lamps from them as
+  `--md-*` recipes, scales its motion by `--md-motion` (0 with reduced motion), and adds two hooks
+  for content no component covers: `[data-lcd]` for an LCD panel and `[data-segment]`, with
+  `data-ghost`, for seven-segment digits. Panel shadows are the `--nf-shadow-float-minidisc`
+  primitive. It shares the XP control heights with caption-size text, labels in Helvetica, the
+  display in the XP theme's bundled Perfect DOS VGA 437 and digits in NF Segment, a
+  seven-segment face drawn for North Foundry and bundled in `styles/fonts/minidisc/`.
+- A theme may offer accents: palettes of the same theme, picked by `data-accent` on the element
+  that carries `data-theme`. An accent belongs to its theme: its blocks are always selected as
+  `[data-theme='<name>'][data-accent='<accent>']`, so other themes ignore it. It redefines colour
+  tokens only, in both schemes, never radius, control scale, fonts or motion, and the chrome never
+  reads `data-accent`. The default accent is the theme's own block, so it needs no attribute.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `packages/ui/THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
