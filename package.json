@@ -18,9 +18,12 @@
     "check-types": "turbo run check-types",
     "storybook": "yarn workspace @north-foundry/storybook dev",
     "format": "turbo run format",
-    "clean": "turbo run clean"
+    "clean": "turbo run clean",
+    "syncpack:list": "syncpack lint",
+    "syncpack:fix": "syncpack fix"
   },
   "devDependencies": {
+    "syncpack": "^15.5.0",
     "turbo": "2.11.10"
   },
   "dependenciesMeta": {
