@@ -42,8 +42,8 @@ application stylesheet.
   accent and its red. The MiniDisc theme adds `alloy` (the aluminium's shadow, edge and print, the
   Titanium metal), `olive` (the green LCD), `cobalt` (the indicator blue and Ice Blue's deep blue),
   `ochre` (Titanium's amber LCD), `orange` (Titanium's indicators), `glacier` (Ice Blue's LCD),
-  `red-525`, `amber-450` and `steel-575`, and reuses graphite, steel, sand, silver, amber, aero and
-  blue steps elsewhere. Other themes read none of these families.
+  `red-200`, `red-525`, `red-700`, `amber-450` and `steel-575`, and reuses graphite, steel, sand,
+  silver, amber, aero and blue steps elsewhere. Other themes read none of these families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
