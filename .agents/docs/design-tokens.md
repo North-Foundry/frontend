@@ -33,9 +33,9 @@ application stylesheet.
   7.css's copy of Windows 7's busy pointer), plus `red-500` for a failed progress bar, and reuses
   graphite, blue, navy and some XP steps wherever Vista's colours fall within 2.5 ΔE of them. The
   Windows 7 theme adds the `ember` and `citron` steps and `red-750` of its close button, after
-  7.css. The Windows 98 theme adds `marine` (the title bar's navy and sky blue, which actions and
-  the selection take) and `silver` (the face of windows and push buttons), taken from 98.css, and
-  reuses graphite, sand and XP steps for its bevel greys and link blue. The System theme adds the
+  7.css. The Windows 98 theme adds `marine` (the title bar's navy and sky blue, the selection navy)
+  and `silver` (the window face and an inactive title bar), taken from 98.css, and reuses graphite,
+  sand and XP steps for its bevel greys, link blue and tooltip yellow. The System theme adds the
   single `black` (its ink), taken from system.css, and reuses `graphite-25`, `silver-300`,
   `sand-400` and `sand-550` for its white and greys. The Windows Phone theme adds `silver-900`, the
   phone's chrome grey, and reuses graphite, sand, silver, luna and red steps for its other greys,
@@ -94,13 +94,15 @@ application stylesheet.
   close button).
   `themes/7-chrome.css`, loaded after the Vista chrome, holds its few shape differences.
 - `themes/windows-98.css` follows Windows 98 after 98.css, whose values the paper scheme copies:
-  silver faces and navy selections; the dark scheme casts the same bevels in graphite. Each scheme
-  names four bevel greys (`--bevel-highlight`, `-light`, `-shadow`, `-dark`) and builds the
-  composite bevels (`--bevel-raised`, `-pressed`, `-default`, `-default-pressed`) from them in the
-  same block, so a nested scheme rebuilds them. They and its other chrome tokens (`--control-face`,
-  `--control-foreground`) exist only in that theme and are read only by
-  `themes/windows-98-chrome.css`, which works like the XP chrome and so far reshapes buttons. It
-  shares the XP control scale and the XP theme's bundled fonts.
+  silver faces, white sunken fields and a navy title bar; the dark scheme casts the same bevels in
+  graphite. Each scheme names four bevel greys (`--bevel-highlight`, `-light`, `-shadow`, `-dark`)
+  and builds the composite bevels (`--bevel-raised`, `-pressed`, `-default`, `-window`, `-field`,
+  ...) from them in the same block, so a nested scheme rebuilds them. Its other chrome tokens
+  (`--control-face`, `--control-foreground`, `--check-*`, `--field-*`, `--glyph-*` and `--radio-*`,
+  pixel drawings as `url()` values, `--window-*`, `--scrollbar-*`, `--progress-*`, `--spinner-*`,
+  `--tree-*`, `--toast-*`, `--tooltip-*`, `--calendar-*`) exist only in that theme and are read only
+  by `themes/windows-98-chrome.css`, which works like the XP chrome. It shares the XP control scale
+  and the XP theme's bundled fonts.
 - `themes/system.css` follows the classic Mac's System 6 after system.css, whose values the
   paper scheme copies: black ink on white; the dark scheme is the same screen inverted. Every
   colour is the ink, the paper or one of system.css's greys, and `--dither` lays the Mac's
