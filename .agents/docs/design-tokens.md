@@ -23,11 +23,11 @@ application stylesheet.
 ## Primitives
 
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
-  `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The XP theme adds
-  `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar), `amber`
-  (hover glow, a tab's hot edge and the tooltip's yellow), `ember` (the close button's red, on the
-  destructive badge) and `green` (check marks and the progress bar's fill). The Vista theme adds
-  `aero` (glass tint, hover and pressed blues, the default button's glow), `steel` (field and
+  `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The Windows XP theme
+  adds `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar),
+  `amber` (hover glow, a tab's hot edge and the tooltip's yellow), `ember` (the close button's red,
+  on the destructive badge) and `green` (check marks and the progress bar's fill). The Vista theme
+  adds `aero` (glass tint, hover and pressed blues, the default button's glow), `steel` (field and
   push-button edges), `indigo` (the check mark and the menu's radio jewel) and `citron` (a paused
   progress bar), all taken from 7.css, `teal` (the spinner's glass ring and glint, sampled from
   7.css's copy of Windows 7's busy pointer), plus `red-500` for a failed progress bar, and reuses
@@ -71,20 +71,20 @@ application stylesheet.
 - `themes/north-foundry.css` is the default theme, on `:root`. Every other theme is active under
   `[data-theme='<name>']`, usually set on `<html>`, and defines the same token set in the same two
   schemes; each of its selectors carries the attribute so it outranks the default.
-- `themes/xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
+- `themes/windows-xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`,
   `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`,
   `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`, `--switch-grip`)
-  exist only in that theme and are read only by `themes/xp-chrome.css`, which reshapes components by
-  `data-slot`, `data-variant` and `data-size`. The chrome is unlayered so it wins over the
-  components' Tailwind utilities; it changes shapes and colours, never the control scale.
+  exist only in that theme and are read only by `themes/windows-xp-chrome.css`, which reshapes
+  components by `data-slot`, `data-variant` and `data-size`. The chrome is unlayered so it wins over
+  the components' Tailwind utilities; it changes shapes and colours, never the control scale.
 - `themes/vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
   copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
   (`--control-*` faces, edges and rims, `--badge-*`, `--check-*`, `--radio-*`, `--switch-on`,
   `--field-*` (`--field-edges` holds four edge colours), `--window-*`, `--menu-*`, `--dropdown-*`,
   `--scrollbar-*`, `--trackbar-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
   `--toast-*`, `--tooltip-*`) exist only in that theme and are read only by
-  `themes/vista-chrome.css`, which works like the XP chrome.
+  `themes/vista-chrome.css`, which works like the Windows XP chrome.
   Glass, window and menu shadows and caption glows are primitives (`--nf-shadow-*-vista`,
   `--nf-glow-*-vista`, `--nf-backdrop-glass`). It shares the XP control scale and uses system faces
   only.
@@ -101,8 +101,8 @@ application stylesheet.
   (`--control-face`, `--control-foreground`, `--check-*`, `--field-*`, `--glyph-*` and `--radio-*`,
   pixel drawings as `url()` values, `--window-*`, `--scrollbar-*`, `--progress-*`, `--spinner-*`,
   `--tree-*`, `--toast-*`, `--tooltip-*`, `--calendar-*`) exist only in that theme and are read only
-  by `themes/windows-98-chrome.css`, which works like the XP chrome. It shares the XP control scale
-  and the XP theme's bundled fonts.
+  by `themes/windows-98-chrome.css`, which works like the Windows XP chrome. It shares the XP
+  control scale and the Windows XP theme's bundled fonts.
 - `themes/system.css` follows the classic Mac's System 6 after system.css, whose values the
   paper scheme copies: black ink on white; the dark scheme is the same screen inverted. Every
   colour is the ink, the paper or one of system.css's greys, and `--dither` lays the Mac's
@@ -110,8 +110,8 @@ application stylesheet.
   `--control-edge-disabled`, `--field`, `--field-disabled`, `--dither`, `--window-body`,
   `--window-title-font`, `--caption-font`, and `--scroll-arrow-*`, pixel drawings as `url()`
   values) exist only in that theme and are read only by `themes/system-chrome.css`, which works
-  like the XP chrome; its pixel glyphs and stepped corners are masks in the text colour. Its menu
-  and window shadows are primitives (`--nf-shadow-float-system`, `-dark`). It shares the XP
+  like the Windows XP chrome; its pixel glyphs and stepped corners are masks in the text colour. Its
+  menu and window shadows are primitives (`--nf-shadow-float-system`, `-dark`). It shares the XP
   control heights with 16-pixel text, set in the bundled Chicago and Geneva recreations.
 - `themes/windows-phone.css` follows Windows Phone 8's Metro, after the phone's own theme
   resources rather than a CSS project: white on black in the dark scheme, the light theme in the
@@ -136,7 +136,7 @@ application stylesheet.
   for content no component covers: `[data-lcd]` for an LCD panel and `[data-segment]`, with
   `data-ghost`, for seven-segment digits. Panel shadows are the `--nf-shadow-float-minidisc`
   primitive. It shares the XP control heights with caption-size text, labels in Helvetica, the
-  display in the XP theme's bundled Perfect DOS VGA 437 and digits in NF Segment, a
+  display in the Windows XP theme's bundled Perfect DOS VGA 437 and digits in NF Segment, a
   seven-segment face drawn for North Foundry and bundled in `styles/fonts/minidisc/`.
 - A theme may offer accents: palettes of the same theme, picked by `data-accent` on the element
   that carries `data-theme`. An accent belongs to its theme: its blocks are always selected as

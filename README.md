@@ -41,7 +41,7 @@ Create a folder in `apps/` or `packages/` with its own `package.json` and add th
 
 ## Credits
 
-The XP and Vista themes of `packages/ui` are built on
+The Windows XP and Vista themes of `packages/ui` are built on
 [XP.css](https://github.com/botoxparty/XP.css) by Adam Hammad, itself an extension of
 [98.css](https://github.com/jdan/98.css) by Jordan Scales, and on
 [7.css](https://github.com/khang-nd/7.css) by Khang Nguyen Duy, all MIT licensed. Their notices
