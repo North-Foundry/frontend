@@ -147,7 +147,8 @@ application stylesheet.
 - A theme's own font files live in `styles/fonts/<theme>/` with their licence and are declared in
   `styles/fonts.css`, which `tokens.css` imports first. Families any app can load from a font
   service, like North Foundry's, are loaded by the app instead.
-- Storybook switches theme from the toolbar's Theme menu.
+- Storybook switches theme from the toolbar's Theme menu and, for a theme that has accents, accent
+  from the Accent menu beside it. A new accent is listed in `apps/storybook/.storybook/accents.ts`.
 
 ## Control scale
 
