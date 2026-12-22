@@ -1,0 +1,14 @@
+export default {
+  versionGroups: [
+    {
+      label: 'Sync all dependencies',
+      dependencyTypes: ['dev', 'prod', 'peer'],
+    },
+    {
+      label: 'Use workspace:* protocol when developing local packages',
+      dependencies: ['$LOCAL'],
+      dependencyTypes: ['dev'],
+      pinVersion: 'workspace:*',
+    },
+  ],
+} satisfies import('syncpack').RcFile;
