@@ -45,7 +45,10 @@ application stylesheet.
   LCD), `orange` (Titanium's indicators), `glacier` (Ice Blue's LCD), `red-200`, `red-525`,
   `red-700`, `amber-450` and `steel-575`, and reuses graphite, steel, sand, silver, amber, aero and
   blue steps elsewhere. The Windows XP theme also reads `red-525`, `red-700`, `red-750` and
-  `ochre-700`; other themes read none of the MiniDisc families.
+  `ochre-700`. The KITT theme adds `scarlet` (its red lamps, lit and off), `lime` (the green
+  ones), `amber-150` and `ochre-850` (the amber lamps' glare and unlit cap), and reuses black,
+  graphite, silver, alloy, steel, sand, amber, ochre, olive and red steps for its plastic, glass
+  and print. Other themes read none of the MiniDisc and KITT families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -140,6 +143,20 @@ application stylesheet.
   primitive. It shares the XP control heights with caption-size text, labels in Helvetica, the
   display in the Windows XP theme's bundled Perfect DOS VGA 437 and digits in NF Segment, a
   seven-segment face drawn for North Foundry and bundled in `styles/fonts/minidisc/`.
+- `themes/kitt.css` follows the dashboard of a 1982 television car: moulded black plastic, smoked
+  glass, backlit keys and lamps in red, amber and green. The dark scheme is the cabin at night, the
+  paper one the same cabin in daylight, with charcoal plastic, brighter print and less bloom; the
+  displays stay dark in both. Its chrome tokens (`--plastic-*`, `--glass-*`, `--lamp-*`,
+  `--readout-font`) exist only in that theme and are read only by `themes/kitt-chrome.css`, which
+  mixes its materials from them as `--kt-*` recipes and scales its motion by `--kt-motion` (0 with
+  reduced motion). The default button is the lit red key, `secondary` the amber one, `outline` the
+  plain black one; badges are green, amber, red and unlit in the order of their variants. It adds
+  four hooks for content no component covers: `[data-enclosure]` for a moulded panel, `[data-glass]`
+  (`data-glass='red'` for red instruments) for a display or a table, `[data-segment]` with
+  `data-ghost` for seven-segment digits, and `[data-scanner]` for the sweeping red light. Panel
+  shadows are the `--nf-shadow-float-kitt` primitive. It shares the XP control scale, prints labels
+  in Barlow Semi Condensed, bundled in `styles/fonts/kitt/`, and sets digits in the MiniDisc
+  theme's NF Segment.
 - A theme may offer accents: palettes of the same theme, picked by `data-accent` on the element
   that carries `data-theme`. An accent belongs to its theme: its blocks are always selected as
   `[data-theme='<name>'][data-accent='<accent>']`, so other themes ignore it. It redefines colour
