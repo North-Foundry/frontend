@@ -15,7 +15,7 @@
     "@north-foundry/ui": "workspace:*"
   },
   "devDependencies": {
-    "@lucide/vue": "^1.83.0",
+    "@lucide/vue": "^1.95.0",
     "@storybook/addon-docs": "^11.0.5",
     "@storybook/vue3-vite": "^11.0.5",
     "@tailwindcss/vite": "^4.3.5",

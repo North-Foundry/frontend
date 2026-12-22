@@ -1402,21 +1402,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lucide/vue@npm:^1.66.0":
-  version: 1.66.0
-  resolution: "@lucide/vue@npm:1.66.0"
+"@lucide/vue@npm:^1.95.0":
+  version: 1.95.0
+  resolution: "@lucide/vue@npm:1.95.0"
   peerDependencies:
     vue: ">=3.0.1"
-  checksum: 10c0/1833f3f2f56384aececa00a30382892ace2a1ce39c68599000dcf8d2fd107f8e28ddbbe7bb6b72056c9b117f9c234655018cd5d9fca2d4318c4614e3e2584f12
-  languageName: node
-  linkType: hard
-
-"@lucide/vue@npm:^1.83.0":
-  version: 1.91.0
-  resolution: "@lucide/vue@npm:1.91.0"
-  peerDependencies:
-    vue: ">=3.0.1"
-  checksum: 10c0/dcf77bebafce3f2da16a2eb0585ff5985aa6743fb7db67fba48be88ac1b6b53f06fffd5145838c2dca5e37c9bcd0551086a5ce5b30ee9c2d7d18395e20181f7b
+  checksum: 10c0/a93c48eea0518036539906de204b160a29dcefafdb9307bbabd4546120ee71ad1b33cc7f92bdecd12bdb9cc33c7bbb8b1eef6eb9e9d094b02c81de60caa3e912
   languageName: node
   linkType: hard
 
@@ -1472,7 +1463,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@north-foundry/storybook@workspace:apps/storybook"
   dependencies:
-    "@lucide/vue": "npm:^1.83.0"
+    "@lucide/vue": "npm:^1.95.0"
     "@north-foundry/ui": "workspace:*"
     "@storybook/addon-docs": "npm:^11.0.5"
     "@storybook/vue3-vite": "npm:^11.0.5"
@@ -1496,11 +1487,11 @@ __metadata:
   resolution: "@north-foundry/ui@workspace:packages/ui"
   dependencies:
     "@internationalized/date": "npm:^3.12.4"
-    "@lucide/vue": "npm:^1.66.0"
-    "@vueuse/core": "npm:^14.1.0"
+    "@lucide/vue": "npm:^1.95.0"
+    "@vueuse/core": "npm:^15.1.0"
     class-variance-authority: "npm:^0.7.1"
     clsx: "npm:^2.1.1"
-    reka-ui: "npm:^2.11.0"
+    reka-ui: "npm:^2.12.0"
     tailwind-merge: "npm:^3.7.0"
     tw-animate-css: "npm:^1.4.0"
     typescript: "npm:^6.0.3"
@@ -2642,6 +2633,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/web-bluetooth@npm:^0.0.22":
+  version: 0.0.22
+  resolution: "@types/web-bluetooth@npm:0.0.22"
+  checksum: 10c0/8392a625d5f9bdf741241de5e5c06fdb29b8aa2a59b33b9678e9a163f59cc469b466380b5c4b847ec5fed151ca2e34484fe0844b72ac5d39b81ef051067d4683
+  languageName: node
+  linkType: hard
+
 "@types/yargs-parser@npm:*":
   version: 21.0.3
   resolution: "@types/yargs-parser@npm:21.0.3"
@@ -3127,10 +3125,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vueuse/core@npm:^15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/core@npm:15.1.0"
+  dependencies:
+    "@types/web-bluetooth": "npm:^0.0.22"
+    "@vueuse/metadata": "npm:15.1.0"
+    "@vueuse/shared": "npm:15.1.0"
+  peerDependencies:
+    vue: ^3.5.0
+  checksum: 10c0/43763194cdade7cd53c30a093cd7387e88a0e9f5d74e91230b93374e6518e1e996c5f1368e367ca37bd47212dca56c39440fd54d251512e1aa4f1811ab49cecb
+  languageName: node
+  linkType: hard
+
 "@vueuse/metadata@npm:14.4.0":
   version: 14.4.0
   resolution: "@vueuse/metadata@npm:14.4.0"
   checksum: 10c0/f68e8213c9744be5d5b90554854db9a0707a07c343229484edf76e9877ed8f2dd0c323486fea001ab771df4d1d805d2ab1f079155219aae28bb593d7605acc7a
+  languageName: node
+  linkType: hard
+
+"@vueuse/metadata@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/metadata@npm:15.1.0"
+  checksum: 10c0/dfbc4b9c3c97e70dc2c4505a6b604af5b5d16a5d02296e7881c9cc73bf1432d664fa6cd9e294edf251a87ae26a2af3d14529336dbd4a8c2ba450ebad3004e39f
   languageName: node
   linkType: hard
 
@@ -3140,6 +3158,15 @@ __metadata:
   peerDependencies:
     vue: ^3.5.0
   checksum: 10c0/c26228253864134bb6a7a43d8204a4a7234711178406c5ff9735bff4151e901c0196b55017bff0c8d1f9bdb0a466edf1d26152cac9d67aa79e98c8965d16a743
+  languageName: node
+  linkType: hard
+
+"@vueuse/shared@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/shared@npm:15.1.0"
+  peerDependencies:
+    vue: ^3.5.0
+  checksum: 10c0/54e0fd1a805b48500a7e0d212addf4cafee8b23fedb6569c8b55636459ed8476420d91b1a1744659271517107ec7b1be14676a5bfbbd1a92a8a2b4821a3332f1
   languageName: node
   linkType: hard
 
@@ -5651,9 +5678,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"reka-ui@npm:^2.11.0":
-  version: 2.11.0
-  resolution: "reka-ui@npm:2.11.0"
+"reka-ui@npm:^2.12.0":
+  version: 2.12.0
+  resolution: "reka-ui@npm:2.12.0"
   dependencies:
     "@floating-ui/vue": "npm:^2.0.1"
     "@internationalized/date": "npm:^3.5.0"
@@ -5665,8 +5692,8 @@ __metadata:
     defu: "npm:^6.1.5"
     ohash: "npm:^2.0.11"
   peerDependencies:
-    vue: ">= 3.4.0"
-  checksum: 10c0/4f012607f487e161473a9c7e3f7d05494d9ab83522b7907df25fb62e776fd8a950f84a0ca5c4493fdba886912651fe45cbdb8e4115fb35a252ad9bbbfaad6aac
+    vue: ">= 3.5.22"
+  checksum: 10c0/37fa52885ad6c6df33ca18337ed2d1cf243ad7be69161d9f50571a192e4aa6050f01bfa123e7e28a6da1ff651e7cc66125dacb29886fb611b7e507699421578b
   languageName: node
   linkType: hard
 
