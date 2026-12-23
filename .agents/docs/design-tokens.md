@@ -22,8 +22,9 @@ application stylesheet.
 
 ## Stylesheets
 
-- `base.css` is what every application needs: primitives, the default theme, the Tailwind bridge,
-  `elements.css` (element defaults), utilities and `button-group.css`. It carries no other theme.
+- `base.css` is what every application needs: primitives, the default theme and its chrome, the
+  Tailwind bridge, `elements.css` (element defaults), utilities and `button-group.css`. It carries
+  no other theme.
 - `button-group.css` joins the controls of a button group in every theme but the default one. A
   theme that frames its buttons sets `--button-group-overlap` to its frame's width in its chrome,
   so neighbours share an edge, and `--button-group-separator: block` if filled buttons need a line.
@@ -100,6 +101,10 @@ application stylesheet.
 - `themes/north-foundry.css` is the default theme, on `:root`. Every other theme is active under
   `[data-theme='<name>']`, usually set on `<html>`, and defines the same token set in the same two
   schemes; each of its selectors carries the attribute so it outranks the default.
+- `themes/north-foundry-chrome.css` holds the few shapes of the default theme that a component's
+  utilities cannot give without reaching the other themes: today the dialog and the alert dialog.
+  Each of its selectors starts with `:root:not([data-theme])`. It is unlayered like every chrome, so
+  it leaves alone what a caller sets with a class, such as a dialog's width.
 - `themes/windows-xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`,
   `--go-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
