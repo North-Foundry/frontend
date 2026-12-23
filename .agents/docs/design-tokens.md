@@ -66,7 +66,12 @@ application stylesheet.
   `ochre-700`. The KITT theme adds `scarlet` (its red lamps, lit and off), `lime` (the green ones),
   `amber-150` and `ochre-850` (the amber lamps' glare and unlit cap), and reuses black, graphite,
   silver, alloy, steel, sand, amber, ochre, olive and red steps for its plastic, glass and print.
-  Other themes read none of the MiniDisc and KITT families.
+  The Windows 8.1 theme adds `ash` (neutral window, button and scroll bar greys, and the dark
+  scheme's charcoals), `azure` (hovered buttons, focused edges, the list highlight), `brick` (the
+  window's close button), `red-550`, `citron-250` and `green-550` (its progress bars) and
+  `green-700` (its green tile), mostly after WPF's Aero2, and reuses graphite, silver, sand, steel,
+  aero, blue, luna, alloy, cobalt and orange steps elsewhere. Apart from those last three, other
+  themes read none of the MiniDisc and KITT families.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -116,6 +121,15 @@ application stylesheet.
   `windows-vista.css`, overrides only the tokens in which Windows 7 differs (the dark scheme's
   Sky-blue window and menu glass, the caption close button). `themes/windows-7-chrome.css`, loaded
   after the Vista chrome, holds its few shape differences.
+- `themes/windows-8-1.css` follows the flat desktop of Windows 8 and 8.1, whose controls are the
+  same, after WPF's Aero2 theme, whose values the paper scheme copies; Windows 8.1 has no dark
+  desktop, so the dark scheme is the same shapes on neutral charcoal. Its chrome tokens
+  (`--control-*` faces and edges, `--check-*`, `--switch-*`, `--field-*`, `--item-*` for every row
+  under the pointer or chosen, `--window-*`, `--menu-*`, `--glyph*`, `--scrollbar-*`,
+  `--trackbar-*`, `--tree-*`, `--progress-*`, `--tab-*`, `--groupbox-edge`, `--toast-*`,
+  `--tooltip-*`) exist only in that theme and are read only by `themes/windows-8-1-chrome.css`,
+  which works like the Windows XP chrome. It shares the XP control scale, has no radius and uses
+  system faces only.
 - `themes/windows-98.css` follows Windows 98 after 98.css, whose values the paper scheme copies:
   silver faces, white sunken fields and a navy title bar; the dark scheme casts the same bevels in
   graphite. Each scheme names four bevel greys (`--bevel-highlight`, `-light`, `-shadow`, `-dark`)
