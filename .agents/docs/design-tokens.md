@@ -205,7 +205,7 @@ application stylesheet.
   part adjusts through `--pk-edge`, `--pk-face`, `--pk-foot`, `--pk-sink`, `--pk-shade` and
   `--pk-mark`. States that other themes colour have a shape here: a thick frame and an exclamation
   mark for errors, a dither or a struck line for disabled, a cursor for the row in use. It keeps
-  North Foundry's control heights with sixteen-pixel text, set in NF Pocket, a pixel face drawn for
+  North Foundry's control heights with twelve-pixel text, set in NF Pocket, a pixel face drawn for
   North Foundry and bundled in `styles/fonts/pocket-89/`, whose em is eight pixels.
 - A theme may offer accents: palettes of the same theme, picked by `data-accent` on the element
   that carries `data-theme`. An accent belongs to its theme: its blocks are always selected as
