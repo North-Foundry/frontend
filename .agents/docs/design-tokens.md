@@ -107,7 +107,9 @@ application stylesheet.
   `--switch-grip`) exist only in that theme and are read only by `themes/windows-xp-chrome.css`,
   which reshapes components by `data-slot`, `data-variant` and `data-size`. The chrome is unlayered
   so it wins over the components' Tailwind utilities; it changes shapes and colours, never the
-  control scale.
+  control scale. In every Windows desktop theme the `default` button variant is a plain push button;
+  Windows' mark of the button that Enter presses goes only to the default one of a dialog's footer,
+  of a numpad's actions or of a form (`type="submit"`), and moves to a push button with focus.
 - `themes/windows-vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
   copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
   (`--control-*` faces, edges and rims, `--badge-*`, `--check-*`, `--radio-*`, `--switch-on`,
