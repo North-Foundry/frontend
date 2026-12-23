@@ -71,7 +71,9 @@ application stylesheet.
   window's close button), `red-550`, `citron-250` and `green-550` (its progress bars) and
   `green-700` (its green tile), mostly after WPF's Aero2, and reuses graphite, silver, sand, steel,
   aero, blue, luna, alloy, cobalt and orange steps elsewhere. Apart from those last three, other
-  themes read none of the MiniDisc and KITT families.
+  themes read none of the MiniDisc and KITT families. The Pocket 89 theme uses only its own three
+  families of four steps, one per accent: `pea`, `pewter` and `lagoon`. A console's screen shows
+  four tones and no more, so it reuses no other primitive colour, and no other theme reads them.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -187,6 +189,17 @@ application stylesheet.
   shadows are the `--nf-shadow-float-kitt` primitive. It shares the XP control scale, prints labels
   in Barlow Semi Condensed, bundled in `styles/fonts/kitt/`, and sets digits in the MiniDisc
   theme's NF Segment.
+- `themes/pocket-89.css` follows the handheld game consoles born in 1989, in three accents: `green`
+  (the default), `grey` and `teal`. Each accent and scheme sets only four tokens,
+  `--pocket-ground`, `--pocket-pale`, `--pocket-deep` and `--pocket-ink`, and the whole contract is
+  written in them; the dark scheme is paper's four tones turned round. Text goes in ink on ground
+  or pale, in deep on ground, and in ground on deep or ink; no other pair is legible.
+  `themes/pocket-89-chrome.css` draws one frame of two-pixel bars for every framed part, which a
+  part adjusts through `--pk-edge`, `--pk-face`, `--pk-foot`, `--pk-sink`, `--pk-shade` and
+  `--pk-mark`. States that other themes colour have a shape here: a thick frame and an exclamation
+  mark for errors, a dither or a struck line for disabled, a cursor for the row in use. It keeps
+  North Foundry's control heights with sixteen-pixel text, set in NF Pocket, a pixel face drawn for
+  North Foundry and bundled in `styles/fonts/pocket-89/`, whose em is eight pixels.
 - A theme may offer accents: palettes of the same theme, picked by `data-accent` on the element
   that carries `data-theme`. An accent belongs to its theme: its blocks are always selected as
   `[data-theme='<name>'][data-accent='<accent>']`, so other themes ignore it. It redefines colour
