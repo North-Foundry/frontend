@@ -70,17 +70,18 @@ application stylesheet.
   LCD), `orange` (Titanium's indicators), `glacier` (Ice Blue's LCD), `red-200`, `red-525`,
   `red-700`, `amber-450` and `steel-575`, and reuses graphite, steel, sand, silver, amber, aero and
   blue steps elsewhere. The Windows XP theme also reads `red-525`, `red-700`, `red-750` and
-  `ochre-700`. The KITT theme adds `scarlet` (its red lamps, lit and off), `lime` (the green ones),
-  `amber-150` and `ochre-850` (the amber lamps' glare and unlit cap), and reuses black, graphite,
-  silver, alloy, steel, sand, amber, ochre, olive and red steps for its plastic, glass and print.
-  The Windows 8.1 theme adds `ash` (neutral window, button and scroll bar greys, and the dark
-  scheme's charcoals), `azure` (hovered buttons, focused edges, the list highlight), `brick` (the
-  window's close button), `red-550`, `citron-250` and `green-550` (its progress bars) and
-  `green-700` (its green tile), mostly after WPF's Aero2, and reuses graphite, silver, sand, steel,
-  aero, blue, luna, alloy, cobalt and orange steps elsewhere. Apart from those last three, other
-  themes read none of the MiniDisc and KITT families. The Pocket 89 theme uses only its own three
-  families of four steps, one per accent: `pea`, `pewter` and `lagoon`. A console's screen shows
-  four tones and no more, so it reuses no other primitive colour, and no other theme reads them.
+  `ochre-700`. `ochre-750` is every theme's `--warning` on a light ground. The KITT theme adds
+  `scarlet` (its red lamps, lit and off), `lime` (the green ones), `amber-150` and `ochre-850` (the
+  amber lamps' glare and unlit cap), and reuses black, graphite, silver, alloy, steel, sand, amber,
+  ochre, olive and red steps for its plastic, glass and print. The Windows 8.1 theme adds `ash`
+  (neutral window, button and scroll bar greys, and the dark scheme's charcoals), `azure` (hovered
+  buttons, focused edges, the list highlight), `brick` (the window's close button), `red-550`,
+  `citron-250` and `green-550` (its progress bars) and `green-700` (its green tile), mostly after
+  WPF's Aero2, and reuses graphite, silver, sand, steel, aero, blue, luna, alloy, cobalt and orange
+  steps elsewhere. Apart from those last three, other themes read none of the MiniDisc and KITT
+  families. The Pocket 89 theme uses only its own three families of four steps, one per accent:
+  `pea`, `pewter` and `lagoon`. A console's screen shows four tones and no more, so it reuses no
+  other primitive colour, and no other theme reads them.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -93,6 +94,8 @@ application stylesheet.
 
 - Two colour schemes define exactly the same set of tokens: dark on `:root` and `.dark`, paper on
   `.paper`. Adding a token to one scheme means adding it to the other.
+- `--warning` colours the frame and icon of something that works but needs care, `--destructive`
+  an error. Themes without colour for states set both to their ink and tell them apart by shape.
 - Tokens that do not depend on the ground (`--radius`, `--font-family-*`, `--code-*`) are defined
   once, in the shared `:root` block.
 - Names describe a role, never a colour or a mood: `--signal`, not `--blue` or `--sky`.

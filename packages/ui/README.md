@@ -4,6 +4,7 @@ Shared UI components for North Foundry frontends. [Getting started](https://gith
 covers installation and imports.
 
 - [Accordion](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/accordion) — Headings that open and close the section under each.
+- [Alert](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/alert) — A message in the page about its content, such as a note or an error.
 - [AlertDialog](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/alert-dialog) — Confirmation dialogs for actions that need an explicit decision.
 - [Avatar](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/avatar) — A person's picture, with their initials as a fallback.
 - [Badge](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/badge) — Compact labels for status, categories and counts.
