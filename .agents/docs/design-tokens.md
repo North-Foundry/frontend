@@ -35,6 +35,9 @@ application stylesheet.
   the pointer, `--sidebar-active` for the current one, ...), read from semantic ones, and the few
   rules that every theme with a chrome shares. A theme sets the tokens in its chrome if its sidebar
   has colours of its own, and shapes the parts there by their `data-sidebar` name.
+- `sheet.css` undoes, for every theme, what suits only a dialog standing free. A sheet carries the
+  dialog's slots and `data-side`, so a theme draws it with its dialog's rules and needs none of its
+  own unless it places its dialogs differently.
 - `bundles/<theme>.css`, published as `@north-foundry/ui/themes/<theme>.css`, is one theme ready to
   import after `base.css`: its font faces, tokens and chrome. Windows 7's also carries Vista, which
   it is built on, so an application offering both imports only that one.
