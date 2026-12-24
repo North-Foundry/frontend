@@ -34,6 +34,19 @@ with Wrangler (`apps/website/wrangler.jsonc`).
 
 Root commands delegate to Turborepo, which runs the matching script only in workspaces that define it.
 
+## Releasing the UI package
+
+`packages/ui` is published to npm as `@north-foundry/ui`. Raise its `version`, commit, then push a tag
+with the same number:
+
+```bash
+git tag ui-v0.1.0
+git push origin ui-v0.1.0
+```
+
+`.github/workflows/publish-ui.yml` then runs every check, builds the package and publishes it. A
+version cannot be published twice.
+
 ## Adding a workspace
 
 Create a folder in `apps/` or `packages/` with its own `package.json` and add the scripts it needs
