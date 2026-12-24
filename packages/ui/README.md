@@ -22,6 +22,7 @@ covers installation and imports.
 - [Dialog](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/dialog) — A modal window for a task or details, closed with its X, Escape or a click outside.
 - [DitherUnderlay](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/brand/dither-underlay) — Decorative dithered textures and gradients.
 - [DropdownMenu](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/dropdown-menu) — A menu of actions, options and submenus opened from a trigger.
+- [Empty](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/empty) — What stands where content would be: nothing yet, nothing found, loading or failed.
 - [Field](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/field) — Field sets, groups and fields that join a label, a control, its help and its errors.
 - [Icon](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/icon) — Lucide glyphs at the theme's size steps.
 - [Input](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/input) — Single-line text entry.
