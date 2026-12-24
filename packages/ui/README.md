@@ -15,6 +15,7 @@ covers installation and imports.
 - [Card](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/card) — A framed part of a page with its title, content and actions.
 - [ChatInput](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/chat-input) — A message composer that grows with its text and hosts send, stop and custom controls.
 - [Checkbox](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/checkbox) — Controls for toggling individual options and showing partial selections.
+- [ChoiceCard](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/choice-card) — An option of a radio group as a wide card that explains the choice.
 - [ChristmasTree](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/easter-eggs/christmas-tree) — A decorative animated Christmas tree.
 - [Collapsible](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/collapsible) — A line that opens and closes the content under it.
 - [Combobox](https://github.com/North-Foundry/frontend/tree/main/packages/ui/src/components/combobox) — A searchable select over a fixed list or a remote search, with custom option templates.
