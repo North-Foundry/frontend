@@ -24,7 +24,9 @@ application stylesheet.
 
 - `base.css` is what every application needs: primitives, the default theme and its chrome, the
   Tailwind bridge, `elements.css` (element defaults), utilities and `button-group.css`. It carries
-  no other theme.
+  no other theme. It is `core.css`, which holds all of that but the components' classes, and
+  `sources.css`, which has Tailwind scan every component for them. The build adds a stylesheet for
+  each component, such as `@north-foundry/ui/button.css`, to use after `core.css` instead.
 - `button-group.css` joins the controls of a button group in every theme but the default one. A
   theme that frames its buttons sets `--button-group-overlap` to its frame's width in its chrome,
   so neighbours share an edge, and `--button-group-separator: block` if filled buttons need a line.
