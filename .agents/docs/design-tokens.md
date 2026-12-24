@@ -30,6 +30,10 @@ application stylesheet.
 - `button-group.css` joins the controls of a button group in every theme but the default one. A
   theme that frames its buttons sets `--button-group-overlap` to its frame's width in its chrome,
   so neighbours share an edge, and `--button-group-separator: block` if filled buttons need a line.
+- `sidebar.css` holds the sidebar's component tokens (`--sidebar`, `--sidebar-accent` for a row under
+  the pointer, `--sidebar-active` for the current one, ...), read from semantic ones, and the few
+  rules that every theme with a chrome shares. A theme sets the tokens in its chrome if its sidebar
+  has colours of its own, and shapes the parts there by their `data-sidebar` name.
 - `bundles/<theme>.css`, published as `@north-foundry/ui/themes/<theme>.css`, is one theme ready to
   import after `base.css`: its font faces, tokens and chrome. Windows 7's also carries Vista, which
   it is built on, so an application offering both imports only that one.
@@ -104,13 +108,13 @@ application stylesheet.
   `[data-theme='<name>']`, usually set on `<html>`, and defines the same token set in the same two
   schemes; each of its selectors carries the attribute so it outranks the default.
 - `themes/north-foundry-chrome.css` holds the few shapes of the default theme that a component's
-  utilities cannot give without reaching the other themes: today the dialog and the alert dialog.
+  utilities cannot give without reaching the other themes: today the dialog, the alert dialog and the sidebar.
   Each of its selectors starts with `:root:not([data-theme])`. It is unlayered like every chrome, so
   it leaves alone what a caller sets with a class, such as a dialog's width.
 - `themes/windows-xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`,
   `--go-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
-  `--groupbox-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`,
+  `--groupbox-*`, `--task-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`,
   `--switch-grip`) exist only in that theme and are read only by `themes/windows-xp-chrome.css`,
   which reshapes components by `data-slot`, `data-variant` and `data-size`. The chrome is unlayered
   so it wins over the components' Tailwind utilities; it changes shapes and colours, never the
